@@ -1,8 +1,11 @@
 // H Bridge
-const int IN1 = 7;
-const int IN2 = 6;
-const int IN3 = 5;
-const int IN4 = 4;
+const int PWMA = 3;
+const int AIN2 = 6;
+const int AIN1 = 7;
+const int STBY = 2;
+const int BIN1 = 5;
+const int BIN2 = 4;
+const int PWMB = 9;
 
 // Joystick
 int X_INPUT = A0;
@@ -13,15 +16,29 @@ int Y_VALUE;
 
 void setup() {
   Serial.begin(9600);
-  pinMode(IN1, OUTPUT);
-  pinMode(IN2, OUTPUT);
-  pinMode(IN3, OUTPUT);
-  pinMode(IN4, OUTPUT);
+  pinMode(AIN1, OUTPUT);
+  pinMode(AIN2, OUTPUT);
+  pinMode(BIN1, OUTPUT);
+  pinMode(BIN2, OUTPUT);
+  pinMode(STBY, OUTPUT);
+  pinMode(PWMA, OUTPUT);
+  pinMode(PWMB, OUTPUT);
+  analogWrite(PWMA, 200);
+  analogWrite(PWMB, 200);
+
   pinMode (X_INPUT, INPUT);
   pinMode (Y_INPUT, INPUT);
   pinMode (SW, INPUT_PULLUP);
+  digitalWrite(STBY, HIGH);
 }
-
+void movement(int pwma, int pmwb, bool ain1, bool ain2, bool bin1, bool bin2) {
+  analogWrite(PWMA, pwma);
+  analogWrite(PWMB, pmwb);
+  digitalWrite (AIN1, ain1);
+  digitalWrite (AIN2, ain2);
+  digitalWrite (BIN1, bin1);
+  digitalWrite (BIN2, bin2);
+}
 void loop() {
   // Value reading
   X_VALUE = analogRead (X_INPUT);
@@ -36,62 +53,35 @@ void loop() {
   //Conditional controls
   if (Y_VALUE >= 650) {
     if ((X_VALUE <= 650)  &&  (X_VALUE >= 350)) {
-      digitalWrite (IN1, LOW);
-      digitalWrite (IN2, HIGH);
-      digitalWrite (IN3, LOW);
-      digitalWrite (IN4, HIGH);
+      movement(200, 200, LOW, HIGH, LOW, HIGH);
     }
     else if (X_VALUE >= 650) {
-      digitalWrite (IN1, LOW);
-      digitalWrite (IN2, LOW);
-      digitalWrite (IN3, LOW);
-      digitalWrite (IN4, HIGH);
+      movement(200, 200, LOW, LOW, LOW, HIGH);
     }
     else if (X_VALUE <= 350) {
-      digitalWrite (IN1, LOW);
-      digitalWrite (IN2, LOW);
-      digitalWrite (IN3, HIGH);
-      digitalWrite (IN4, LOW);
+      movement(200, 200, LOW, LOW, HIGH, LOW);
     }
   }
-    else if (Y_VALUE <= 350) {
-      if ((X_VALUE <= 650)  &&  (X_VALUE >= 350)) {
-      digitalWrite (IN1, HIGH);
-      digitalWrite (IN2, LOW);
-      digitalWrite (IN3, HIGH);
-      digitalWrite (IN4, LOW);
+  else if (Y_VALUE <= 350) {
+    if ((X_VALUE <= 650)  &&  (X_VALUE >= 350)) {
+      movement(200, 200, HIGH, LOW, HIGH, LOW);
     }
     else if (X_VALUE >= 650) {
-      digitalWrite (IN1, HIGH);
-      digitalWrite (IN2, LOW);
-      digitalWrite (IN3, LOW);
-      digitalWrite (IN4, LOW);
+      movement(200, 200, HIGH, LOW, LOW, LOW);
     }
     else if (X_VALUE <= 350) {
-      digitalWrite (IN1, LOW);
-      digitalWrite (IN2, HIGH);
-      digitalWrite (IN3, LOW);
-      digitalWrite (IN4, LOW);
+      movement(200, 200, LOW, HIGH, LOW, LOW);
     }
-    }
-    else if ((Y_VALUE <= 650)  &&  (Y_VALUE >= 350)) {
+  }
+  else if ((Y_VALUE <= 650)  &&  (Y_VALUE >= 350)) {
     if (X_VALUE >= 650) {
-      digitalWrite (IN1, HIGH);
-      digitalWrite (IN2, LOW);
-      digitalWrite (IN3, LOW);
-      digitalWrite (IN4, HIGH);
+      movement(200, 200, HIGH, LOW, LOW, HIGH);
     }
     else if (X_VALUE <= 350) {
-      digitalWrite (IN1, LOW);
-      digitalWrite (IN2, HIGH);
-      digitalWrite (IN3, HIGH);
-      digitalWrite (IN4, LOW);
+      movement(200, 200, LOW, HIGH, HIGH, LOW);
     }
     else if ((X_VALUE <= 650)  &&  (X_VALUE >= 350)) {
-      digitalWrite (IN1, LOW);
-      digitalWrite (IN2, LOW);
-      digitalWrite (IN3, LOW);
-      digitalWrite (IN4, LOW);
+      movement(200, 200, LOW, LOW, LOW, LOW);
     }
   }
 }

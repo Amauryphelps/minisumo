@@ -1,18 +1,3 @@
-/*
-  
-  FORWARD RIGHT SENSOR
-  digitalWrite (IN1, HIGH);
-  digitalWrite (IN2, LOW);
-
-  FORWARD LEFT SENSOR
-  digitalWrite (IN3, LOW);
-  digitalWrite (IN4, HIGH);
-
-  BACKWARDS LEFT SENSOR
-  digitalWrite (IN3, HIGH);
-  digitalWrite (IN4, LOW);
-*/
-
 /**********************
 ******* H Bridge ******
 ***********************/
@@ -22,20 +7,7 @@ const int BIN1 = 5;
 const int BIN2 = 4;
 const int PWMA = 3;
 const int PWMB = 9;
-const int STBY = 4;
-
-
-/**********************
-******* Joystick ******
-***********************/
-// Pines de conexión
-const int X_INPUT = A0;
-const int Y_INPUT = A1;
-const int SW = 8;
-// Lectura de valores
-bool SWValue;
-int X_VALUE;
-int Y_VALUE;
+const int STBY = 2;
 
 /******************************
 ******* Ultrasonic sensor******
@@ -48,10 +20,8 @@ int echoPin2 = 13;
 long duration, cm; // Left sensor
 long duration2, cm2; // Right sensor
 
-*************************************
-
 void setup() {
-  Serial.begin(19200);
+  Serial.begin(9600);
 
 // pines del motor
   pinMode(AIN1, OUTPUT);
@@ -59,17 +29,13 @@ void setup() {
   pinMode(BIN1, OUTPUT);
   pinMode(BIN2, OUTPUT);
   pinMode(STBY, OUTPUT);
-
   pinMode(PWMA, OUTPUT);
   pinMode(PWMB, OUTPUT);
+  analogWrite(PWMA, 100);
+  analogWrite(PWMB, 100);
 
 // Habilita el módulo TB6612
   digitalWrite(STBY, HIGH);
-
-// pines del Joystick  
-  pinMode (X_INPUT, INPUT);
-  pinMode (Y_INPUT, INPUT);
-  pinMode (SW, INPUT_PULLUP);
 
 // Pines del sensor ultrasónico 1
   pinMode(trigPin, OUTPUT);
@@ -80,11 +46,19 @@ void setup() {
   pinMode(echoPin2, INPUT);
 }
 
+void movement(int pwma, int pmwb, bool ain1, bool ain2, bool bin1, bool bin2) {
+  analogWrite(PWMA, pwma);
+  analogWrite(PWMB, pmwb);
+  digitalWrite (AIN1, ain1);
+  digitalWrite (AIN2, ain2);
+  digitalWrite (BIN1, bin1);
+  digitalWrite (BIN2, bin2);
+}
 void loop() {
- /******************************
-Envío de onda sonora para deteectar objeto
-******************************/
-/*
+ /***************************************
+Envío de onda sonora para detectar objeto
+*****************************************/
+
   digitalWrite(trigPin, LOW);
   delayMicroseconds(5);
   digitalWrite(trigPin, HIGH);
@@ -108,33 +82,21 @@ Envío de onda sonora para deteectar objeto
   cm2 = (duration2/2) / 29.1;
   Serial.println(cm2);
   delayMicroseconds(5);
-*/
-  analogWrite(3, 125);
-  analogWrite(9, 125);
   
-  if (cm < 20 && cm2 > 19) {
-    digitalWrite (AIN1, LOW);
-    digitalWrite (AIN2, HIGH);
-    digitalWrite (BIN1, LOW);
-    digitalWrite (BIN2, HIGH);
+  if (cm < 30 && cm2 > 29) {
+    movement(100, 100, LOW, HIGH, LOW, HIGH);
+    Serial.println("0  |  1");
   }
-  else if (cm > 19 && cm2 < 20) {
-    digitalWrite (AIN1, HIGH);
-    digitalWrite (AIN2, LOW);
-    digitalWrite (BIN1, HIGH);
-    digitalWrite (BIN2, LOW);
+  else if (cm > 29 && cm2 < 30) {
+    movement(100, 100, HIGH, LOW, HIGH, LOW);
+    Serial.println("1  |  0");
   }
-  else if (cm < 20 && cm2 < 20) {
-    digitalWrite (AIN1, HIGH);
-    digitalWrite (AIN2, LOW);
-    digitalWrite (BIN1, LOW);
-    digitalWrite (BIN2, HIGH);
+  else if (cm < 30 && cm2 < 30) {
+    movement(220, 220, LOW, HIGH, HIGH, LOW);
+    Serial.println("1  |  1");
   }
   else {
-    digitalWrite (AIN1, LOW);
-    digitalWrite (AIN2, HIGH);
-    digitalWrite (BIN1, LOW);
-    digitalWrite (BIN2, HIGH);
+    movement(75, 75, LOW, HIGH, LOW, HIGH);
+    Serial.println("0  |  0");
   }
-  delay(1000);
 }
