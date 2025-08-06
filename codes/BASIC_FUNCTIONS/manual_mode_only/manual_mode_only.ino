@@ -31,6 +31,7 @@ void setup() {
   pinMode (SW, INPUT_PULLUP);
   digitalWrite(STBY, HIGH);
 }
+
 void movement(int pwma, int pmwb, bool ain1, bool ain2, bool bin1, bool bin2) {
   analogWrite(PWMA, pwma);
   analogWrite(PWMB, pmwb);
@@ -39,6 +40,7 @@ void movement(int pwma, int pmwb, bool ain1, bool ain2, bool bin1, bool bin2) {
   digitalWrite (BIN1, bin1);
   digitalWrite (BIN2, bin2);
 }
+
 void loop() {
   // Value reading
   X_VALUE = analogRead (X_INPUT);

@@ -158,18 +158,23 @@ void movement(int pwma, int pmwb, bool ain1, bool ain2, bool bin1, bool bin2) {
   digitalWrite (BIN2, bin2);
 }
 
-void loop() {
-  Serial.println("MANUAL");
-  do {
-    manual();
-  } while (digitalRead(SW) == HIGH);
-  SWValue = 1;
-  while (digitalRead(SW) == LOW);
+void lectura() {
+  // cambia el estado de 'SWValue'
+  if (!digitalRead(SW)) {
+    delay(10);
+    if (!digitalRead(SW)) {
+      while(!digitalRead(SW));
+      SWValue = !SWValue;
+      Serial.print("CAMBIO a: ");
+      Serial.println(SWValue);
+    }
+  }
+}
 
-  Serial.println("AUTOMATIC");
-  do {
+void loop() {
+  lectura();
+  if (SW)
+    manual();
+  else
     automatic();
-  } while (digitalRead(SW) == HIGH);
-  SWValue = 0;
-  while (digitalRead(SW) == LOW);
 }
