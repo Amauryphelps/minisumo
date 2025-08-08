@@ -16,10 +16,11 @@ void lectura() {
     Serial.print("Alguien apretó el botón.");
     delay(10);
     if (!digitalRead(boton)) {
-      Serial.println(" Parece que insiste, esperaré hasta que lo suelte.");
-      while(!digitalRead(boton));
-      Serial.print("Cambiaré el estado de modo a: ");
+      Serial.print(" Parece que insiste.");
+      Serial.println("Cambiaré el estado de modo a: ");
       modo = !modo;
+      Serial.println("Ahora esperaré hasta que lo suelte.");
+      while(!digitalRead(boton));
       Serial.println(modo);
     }
   }

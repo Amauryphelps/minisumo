@@ -1,37 +1,34 @@
 // H Bridge
-const int PWMA = 3;
-const int AIN2 = 6;
-const int AIN1 = 7;
-const int STBY = 2;
-const int BIN1 = 5;
+const int PWMA = 5;
+const int AIN2 = A0;
+const int AIN1 = A1;
+const int STBY = A2;
+const int BIN1 = A3;
 const int BIN2 = 4;
-const int PWMB = 9;
+const int PWMB = 6;
 
 //-------------------------------------------
 
 // Joystick
-int X_INPUT = A0;
-int Y_INPUT = A1;
+int X_INPUT = A4;
+int Y_INPUT = A5;
 const int SW = 8;
-int SWValue;
+bool SWValue;
 int X_VALUE;
 int Y_VALUE;
 
 //-------------------------------------------
 
 // Ultrasonic sensor
-int trigPin = 10;
-int echoPin = 11;
-int trigPin2 = 12;
-int echoPin2 = 13;
+int trigPin = 9;
+int echoPin = 10;
+int trigPin2 = 11;
+int echoPin2 = 12;
 
 long duration, cm;
 long duration2, cm2;
 
 //-------------------------------------------
-
-// Battle modes
-int battleMode = 0; // 0 = automatic, 1 = RC
 
 void setup() {
   Serial.begin(9600);
@@ -159,21 +156,21 @@ void movement(int pwma, int pmwb, bool ain1, bool ain2, bool bin1, bool bin2) {
 }
 
 void lectura() {
-  // cambia el estado de 'SWValue'
+  // cambia el estado de 'SW'
   if (!digitalRead(SW)) {
     delay(10);
     if (!digitalRead(SW)) {
-      while(!digitalRead(SW));
       SWValue = !SWValue;
-      Serial.print("CAMBIO a: ");
+      Serial.print("Cambio a: ");
       Serial.println(SWValue);
+      while(!digitalRead(SW));
     }
   }
 }
 
 void loop() {
   lectura();
-  if (SW)
+  if (SWValue)
     manual();
   else
     automatic();

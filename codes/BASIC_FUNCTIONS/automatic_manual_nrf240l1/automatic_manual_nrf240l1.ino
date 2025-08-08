@@ -21,7 +21,7 @@ const int AIN2 = A0;
 const int AIN1 = A1;
 const int STBY = A2;
 const int BIN1 = A3;
-const int BIN2 = 4;
+const int BIN2 = A4;
 const int PWMB = 6;
 
 //-------------------------------------------
@@ -30,7 +30,7 @@ const int PWMB = 6;
 int X_INPUT = A4;
 int Y_INPUT = A5;
 const int SW = 8;
-int SWValue;
+bool SWValue = 0;
 int X_VALUE;
 int Y_VALUE;
 
@@ -89,6 +89,7 @@ void setup() {
 }
 
 void manual() {
+  Serial.print("MANUAL");
   // Value reading
   X_VALUE = analogRead (X_INPUT);
   Y_VALUE = analogRead (Y_INPUT);
@@ -132,6 +133,7 @@ void manual() {
   else if ((X_VALUE <= 350) && (Y_VALUE >= 650)) {
     movement((mapX350() + mapY650())/2, (mapX350() + mapY650())/2, LOW, HIGH, LOW, LOW);
   }
+  // ***** APAGADO *****
   else if ((X_VALUE >= 350) && (X_VALUE <= 650) && (Y_VALUE >= 350) && (Y_VALUE <= 650)) {
       movement(0, 0, LOW, LOW, LOW, LOW);
   }
@@ -202,32 +204,33 @@ void movement(int pwma, int pmwb, bool ain1, bool ain2, bool bin1, bool bin2) {
   digitalWrite (BIN2, bin2);
 }
 
-void loop() {
-  
-
-  Serial.println("MANUAL");
-  do {
-    uint8_t numero_canal;
-    if ( radio.available() ){    
-      //Leemos los datos y los guardamos en la variable datos[]
-      radio.read(datos,sizeof(datos));
-      //reportamos por el puerto serial los datos recibidos
-      Serial.print("X = " );
-      Serial.print(datos[0]);
-      Serial.print(", " );
-      Serial.print("Y = " );
-      Serial.println(datos[1]);
-      SW = datos[2];
+void lectura() {
+  // cambia el estado de 'SW'
+  if (!digitalRead(SW)) {
+    delay(10);
+    if (!digitalRead(SW)) {
+      SWValue = !SWValue;
+      while(!digitalRead(SW));
     }
-    manual();
-  } while (SW == HIGH);
-  SWValue = 1;
-  while (SW == LOW);
+  }
+}
 
-  Serial.println("AUTOMATIC");
-  do {
+void loop() {
+  uint8_t numero_canal;
+  if ( radio.available() ){    
+    //Leemos los datos y los guardamos en la variable datos[]
+    radio.read(datos,sizeof(datos));
+    //reportamos por el puerto serial los datos recibidos
+    Serial.print("X = " );
+    Serial.print(datos[0]);
+    Serial.print(", " );
+    Serial.print("Y = " );
+    Serial.println(datos[1]);
+    SWValue = datos[2];
+  }
+  lectura();
+  if (SWValue)
     automatic();
-  } while (digitalRead(SW) == HIGH);
-  SWValue = 0;
-  while (digitalRead(SW) == LOW);
+  else
+    manual();
 }

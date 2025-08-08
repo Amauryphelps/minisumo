@@ -1,3 +1,4 @@
+// ***** RADIO *****
 #include <SPI.h>
 #include <nRF24L01.h>
 #include <RF24.h>
@@ -15,34 +16,41 @@ RF24 radio(CE_PIN, CSN_PIN);
 //vector con los datos a enviar
 float datos[3];
 
-void setup()
-{
+// ***** JOYSTICK *****
+int X_INPUT = A0;
+int Y_INPUT = A1;
+int SW = 8;
+
+void setup() {
   //inicializamos el NRF24L01 
   radio.begin();
   //inicializamos el puerto serie
   Serial.begin(9600); 
  
-//Abrimos un canal de escritura
- radio.openWritingPipe(direccion);
- 
+  //Abrimos un canal de escritura
+  radio.openWritingPipe(direccion);
+
+  pinMode(X_INPUT, INPUT);
+  pinMode(Y_INPUT, INPUT);
+  pinMode(SW, INPUT_PULLUP);
 }
  
 void loop()
 { 
  //cargamos los datos en la variable datos[]
- datos[0]=analogRead(0);
- datos[1]=millis();
- datos[2]=3.14;
- //enviamos los datos
- bool ok = radio.write(datos, sizeof(datos));
+  datos[0] = analogRead(X_INPUT);
+  datos[1] = analogRead (Y_INPUT);
+  datos[2] = digitalRead(SW);
+  //enviamos los datos
+  bool ok = radio.write(datos, sizeof(datos));
   //reportamos por el puerto serial los datos enviados 
   if(ok)
   {
-     Serial.print("Datos enviados: "); 
+     Serial.print("Datos enviados: X: "); 
      Serial.print(datos[0]); 
-     Serial.print(" , "); 
+     Serial.print(" , Y: "); 
      Serial.print(datos[1]); 
-     Serial.print(" , "); 
+     Serial.print(" , SW: "); 
      Serial.println(datos[2]); 
   }
   delay(1);
