@@ -13,7 +13,7 @@ byte direccion[5] ={'c','a','n','a','l'};
 RF24 radio(CE_PIN, CSN_PIN);
 
 //vector para los datos recibidos
-int datos[2];
+float datos[4];
 
 // H Bridge
 const int PWMA = 5;
@@ -27,9 +27,6 @@ const int PWMB = 6;
 //-------------------------------------------
 
 // Joystick
-int X_INPUT = A4;
-int Y_INPUT = A5;
-const int SW = 8;
 bool SWValue = 0;
 int X_VALUE;
 int Y_VALUE;
@@ -47,11 +44,7 @@ long duration2, cm2;
 
 //-------------------------------------------
 
-// Battle modes
-int battleMode = 0; // 0 = automatic, 1 = RC
-
 void setup() {
-  Serial.begin(9600);
   pinMode(AIN1, OUTPUT);
   pinMode(AIN2, OUTPUT);
   pinMode(BIN1, OUTPUT);
@@ -61,11 +54,6 @@ void setup() {
   pinMode(PWMB, OUTPUT);
   // Habilita el módulo TB6612
   digitalWrite(STBY, HIGH);
-
-// pines del Joystick  
-  pinMode (X_INPUT, INPUT);
-  pinMode (Y_INPUT, INPUT);
-  pinMode (SW, INPUT_PULLUP);
 
 // Pines del sensor ultrasónico 1
   pinMode(trigPin, OUTPUT);
@@ -91,8 +79,8 @@ void setup() {
 void manual() {
   Serial.print("MANUAL");
   // Value reading
-  X_VALUE = analogRead (X_INPUT);
-  Y_VALUE = analogRead (Y_INPUT);
+  X_VALUE = datos[0];
+  Y_VALUE = datos[1];
 
   // Value displaying
   Serial.print("X: ");
@@ -206,11 +194,11 @@ void movement(int pwma, int pmwb, bool ain1, bool ain2, bool bin1, bool bin2) {
 
 void lectura() {
   // cambia el estado de 'SW'
-  if (!digitalRead(SW)) {
+  if (!datos[2]) {
     delay(10);
-    if (!digitalRead(SW)) {
+    if (!datos[2]) {
       SWValue = !SWValue;
-      while(!digitalRead(SW));
+      while(!datos[2]);
     }
   }
 }
