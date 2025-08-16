@@ -3367,7 +3367,7 @@
 		(uuid "152a26e2-1978-4919-95d2-9202ad0aac50")
 	)
 	(no_connect
-		(at 152.4 109.22)
+		(at 154.94 101.6)
 		(uuid "30e19204-6bcc-4a6f-9316-195004998b00")
 	)
 	(no_connect
@@ -4408,7 +4408,7 @@
 	)
 	(global_label "AIN1"
 		(shape input)
-		(at 64.77 64.77 0)
+		(at 64.77 59.69 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4418,7 +4418,7 @@
 		)
 		(uuid "10728479-c2d6-4763-ad6f-a3931d3cd6d6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 71.9886 64.77 0)
+			(at 71.9886 59.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4452,7 +4452,7 @@
 	)
 	(global_label "CSN"
 		(shape input)
-		(at 154.94 104.14 0)
+		(at 154.94 106.68 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4462,7 +4462,7 @@
 		)
 		(uuid "28c6cb06-7055-4a8c-b431-912e41eef303")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 161.7352 104.14 0)
+			(at 161.7352 106.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4584,7 +4584,7 @@
 	)
 	(global_label "MISO"
 		(shape input)
-		(at 127 106.68 180)
+		(at 127 101.6 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4594,7 +4594,7 @@
 		)
 		(uuid "556ac554-3dfd-492b-91d0-e4fa6011596d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 119.4186 106.68 0)
+			(at 119.4186 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4606,7 +4606,7 @@
 	)
 	(global_label "BIN2"
 		(shape input)
-		(at 64.77 57.15 0)
+		(at 64.77 67.31 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4616,7 +4616,7 @@
 		)
 		(uuid "5697b79e-907c-49da-9966-75ab8b0aba88")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 72.17 57.15 0)
+			(at 72.17 67.31 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4672,7 +4672,7 @@
 	)
 	(global_label "MOSI"
 		(shape input)
-		(at 154.94 106.68 0)
+		(at 154.94 104.14 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4682,7 +4682,7 @@
 		)
 		(uuid "7276f53b-d7cc-4d0e-ab21-e8df3a6af5ae")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 162.5214 106.68 0)
+			(at 162.5214 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4694,7 +4694,7 @@
 	)
 	(global_label "CE"
 		(shape input)
-		(at 127 104.14 180)
+		(at 127 106.68 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4704,7 +4704,7 @@
 		)
 		(uuid "7425625f-ff82-46e9-85a2-232cebedff82")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 121.6752 104.14 0)
+			(at 121.6752 106.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4826,7 +4826,7 @@
 	)
 	(global_label "PWMA"
 		(shape input)
-		(at 36.83 57.15 180)
+		(at 36.83 54.61 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4836,7 +4836,7 @@
 		)
 		(uuid "92315477-4975-49a9-a226-7c72be7280fc")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 28.5834 57.15 0)
+			(at 28.5834 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4980,7 +4980,7 @@
 	)
 	(global_label "AIN2"
 		(shape input)
-		(at 64.77 67.31 0)
+		(at 64.77 57.15 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4990,7 +4990,7 @@
 		)
 		(uuid "b95cf43e-7981-4b4b-8b48-01182ed17015")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 71.9886 67.31 0)
+			(at 71.9886 57.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5090,7 +5090,7 @@
 	)
 	(global_label "PWMB"
 		(shape input)
-		(at 36.83 54.61 180)
+		(at 36.83 57.15 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5100,7 +5100,7 @@
 		)
 		(uuid "c599f30f-a9e4-4f98-a331-10ef025283d0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 28.402 54.61 0)
+			(at 28.402 57.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5134,7 +5134,7 @@
 	)
 	(global_label "SCK"
 		(shape input)
-		(at 127 109.22 180)
+		(at 127 104.14 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5144,7 +5144,7 @@
 		)
 		(uuid "cc6b5f21-7265-44df-b20b-ad74096e97b5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 120.2653 109.22 0)
+			(at 120.2653 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5200,7 +5200,7 @@
 	)
 	(global_label "BIN1"
 		(shape input)
-		(at 64.77 59.69 0)
+		(at 64.77 64.77 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5210,7 +5210,7 @@
 		)
 		(uuid "da5d07c5-77ca-4db5-a83b-0a7b97fbea44")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 72.17 59.69 0)
+			(at 72.17 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7265,7 +7265,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 154.94 101.6 270)
+		(at 152.4 109.22 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7273,7 +7273,7 @@
 		(dnp no)
 		(uuid "7979b47d-db01-4fbd-8824-3d62039d3435")
 		(property "Reference" "#PWR019"
-			(at 151.13 101.6 0)
+			(at 148.59 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7282,7 +7282,7 @@
 			)
 		)
 		(property "Value" "+3.3V_REG"
-			(at 157.734 101.6 90)
+			(at 155.194 109.22 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7291,7 +7291,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 154.94 101.6 0)
+			(at 152.4 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7300,7 +7300,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 154.94 101.6 0)
+			(at 152.4 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7309,7 +7309,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 154.94 101.6 0)
+			(at 152.4 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9926,7 +9926,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 127 101.6 270)
+		(at 127 109.22 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9934,7 +9934,7 @@
 		(dnp no)
 		(uuid "f7bc3ea8-0ecc-47ef-a647-3a45913d6fbc")
 		(property "Reference" "#PWR018"
-			(at 120.65 101.6 0)
+			(at 120.65 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9943,7 +9943,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 124.46 101.6 90)
+			(at 124.46 109.22 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9952,7 +9952,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 127 101.6 0)
+			(at 127 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9961,7 +9961,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 127 101.6 0)
+			(at 127 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9970,7 +9970,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 127 101.6 0)
+			(at 127 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
