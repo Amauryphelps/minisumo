@@ -3955,6 +3955,16 @@
 		)
 		(uuid "8dc1ffff-3422-417b-bc95-5ca46f8a8a19")
 	)
+	(wire
+		(pts
+			(xy 153.67 109.22) (xy 152.4 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8fc76492-5db9-40d4-bba1-eb9943ed0ec7")
+	)
 	(polyline
 		(pts
 			(xy 115.57 12.7) (xy 115.57 92.71)
@@ -5573,7 +5583,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 			(at 51.1048 101.6 0)
 			(effects
 				(font
@@ -5986,7 +5996,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 			(at 231.14 81.5848 0)
 			(effects
 				(font
@@ -6053,7 +6063,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 			(at 90.17 54.3052 0)
 			(effects
 				(font
@@ -6516,7 +6526,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 			(at 51.1048 115.57 0)
 			(effects
 				(font
@@ -7265,7 +7275,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 152.4 109.22 270)
+		(at 153.67 109.22 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7273,7 +7283,7 @@
 		(dnp no)
 		(uuid "7979b47d-db01-4fbd-8824-3d62039d3435")
 		(property "Reference" "#PWR019"
-			(at 148.59 109.22 0)
+			(at 149.86 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7282,7 +7292,7 @@
 			)
 		)
 		(property "Value" "+3.3V_REG"
-			(at 155.194 109.22 90)
+			(at 156.464 109.22 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7291,7 +7301,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 152.4 109.22 0)
+			(at 153.67 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7300,7 +7310,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 152.4 109.22 0)
+			(at 153.67 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7309,7 +7319,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 152.4 109.22 0)
+			(at 153.67 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8091,7 +8101,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 			(at 51.1048 147.32 0)
 			(effects
 				(font
@@ -8223,7 +8233,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 			(at 166.37 77.7748 0)
 			(effects
 				(font
@@ -9544,7 +9554,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 			(at 51.1048 133.35 0)
 			(effects
 				(font
@@ -9817,7 +9827,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 			(at 195.58 74.6252 0)
 			(effects
 				(font
