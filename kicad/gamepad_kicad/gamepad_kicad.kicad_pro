@@ -504,7 +504,7 @@
       "plot": "trazos/",
       "pos_files": "",
       "specctra_dsn": "",
-      "step": "",
+      "step": "gamepad_kicad.stl",
       "svg": "",
       "vrml": ""
     },

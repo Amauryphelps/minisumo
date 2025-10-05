@@ -592,7 +592,7 @@
 		(descr "CP, Radial series, Radial, pin pitch=1.50mm, diameter=4mm, height=7mm, Electrolytic Capacitor")
 		(tags "CP Radial series Radial pin pitch 1.50mm diameter 4mm height 7mm Electrolytic Capacitor")
 		(property "Reference" "C1"
-			(at 5 -5.4 180)
+			(at 5.02 0 180)
 			(layer "F.SilkS")
 			(uuid "a179592a-407f-473f-a9d4-b41c27c2d568")
 			(effects
@@ -4891,7 +4891,7 @@
 		(property "Reference" "C2"
 			(at 2.5 -2.5 90)
 			(layer "F.SilkS")
-			(uuid "34c1c398-8e3b-4134-aa92-5d0420dd22b2")
+			(uuid "8efa04c9-2868-4763-b77b-bc86d2f40fb7")
 			(effects
 				(font
 					(size 1 1)
@@ -4902,7 +4902,7 @@
 		(property "Value" "104"
 			(at 2.5 2.5 90)
 			(layer "F.Fab")
-			(uuid "12555389-5eec-464b-b364-0c99e1f934af")
+			(uuid "ac5687b4-4fbb-4e62-b946-fa5e1a62e476")
 			(effects
 				(font
 					(size 1 1)
@@ -4914,7 +4914,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "7f19b278-4f27-4742-839d-3c1e5add2f03")
+			(uuid "189ddc5b-5ef2-4376-bea5-14080c5d616d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4926,7 +4926,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "5331b11b-27ed-4af0-a666-e5de3f15a69a")
+			(uuid "15fa1e7b-50de-4fe9-9e04-37908d6efd84")
 			(effects
 				(font
 					(size 1.27 1.27)
