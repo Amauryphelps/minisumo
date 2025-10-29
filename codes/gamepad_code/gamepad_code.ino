@@ -10,7 +10,7 @@
 bool ok = false;
    
 //Variable con la dirección del canal por donde se va a transmitir
-byte direccion[5] ={'c','a','n','a','l'};
+byte direccion[5] ={'c','a','n','a','l'}; 
 
 //creamos el objeto radio (NRF24L01)
 RF24 radio(CE_PIN, CSN_PIN);

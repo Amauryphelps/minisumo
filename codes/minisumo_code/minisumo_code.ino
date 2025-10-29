@@ -32,19 +32,15 @@ int X_VALUE;
 int Y_VALUE;
 int BRAKE_ON_OFF;
 bool SWValue = 0;
-bool battleMode = 0; //0 = manual, 1 = auto
+bool battleMode = 1; //0 = manual, 1 = auto
 bool turningAuto = 0;
-//-------------------------------------------
-
-// Brakes LED
-int BRK_LED = 3;
 
 //-------------------------------------------
 
 // Ultrasonic sensor
-int echoPin = 4;
-int trigPin = 2;
-int echoPin2 = 7;
+int echoPin_out = 3;
+int trigPin = 4;
+int echoPin_out2 = 7;
 int trigPin2 = 8;
 long duration, cm;
 long duration2, cm2;
@@ -59,16 +55,14 @@ void setup() {
   pinMode(PWMB, OUTPUT);
   // Habilita el módulo TB6612
   digitalWrite(STBY, LOW);
-  // LED Frenos
-  pinMode(BRK_LED, OUTPUT);
 
   // Pines del sensor ultrasónico 1
   pinMode(trigPin, OUTPUT);
-  pinMode(echoPin, INPUT);
+  pinMode(echoPin_out, INPUT);
   
   // Pines del sensor ultrasónico 2
   pinMode(trigPin2, OUTPUT);
-  pinMode(echoPin2, INPUT);
+  pinMode(echoPin_out2, INPUT);
 
   //inicializamos el puerto serie
   Serial.begin(9600); 
@@ -91,7 +85,7 @@ void loop() {
     SWValue = datos[2];
   }
   lectura();
-  if (battleMode)
+  if (battleMode == 0)
     manual();
   else
     automatic();
@@ -121,10 +115,8 @@ void manual() {
 
   if (BRAKE_ON_OFF == 0) {
     movement(BRK_LEVEL(X_VALUE, Y_VALUE), BRK_LEVEL(X_VALUE, Y_VALUE), HIGH, HIGH, HIGH, HIGH);
-    analogWrite(BRK_LED, BRK_LEVEL(X_VALUE, Y_VALUE));
   }
   else {
-    analogWrite(BRK_LED, 0);
     //Conditional controls
     // ***** NORTE / SUR *****
     if ((X_VALUE >= -75 && X_VALUE <= 75) && (Y_VALUE <= -75 || Y_VALUE >= 75)) {
@@ -176,41 +168,17 @@ void manual() {
 }
 
 void automatic() {
-  digitalWrite(trigPin, LOW);
-  delayMicroseconds(5);
-  digitalWrite(trigPin, HIGH);
-  delayMicroseconds(10);
-  digitalWrite(trigPin, LOW);
-  pinMode(echoPin, INPUT);
-  duration = pulseIn(echoPin, HIGH);
-  cm = (duration/2) / 29.1;
-  Serial.print("LEFT: ");
-  Serial.print(cm);
-  Serial.print("cm   |   RIGHT: ");
-  delayMicroseconds(5);
-  
-  digitalWrite(trigPin2, LOW);
-  delayMicroseconds(5);
-  digitalWrite(trigPin2, HIGH);
-  delayMicroseconds(10);
-  digitalWrite(trigPin2, LOW);
-  pinMode(echoPin2, INPUT);
-  duration2 = pulseIn(echoPin2, HIGH);
-  cm2 = (duration2/2) / 29.1;
-  Serial.println(cm2);
-  delayMicroseconds(5);
-  
-  if (cm < 30 && cm2 > 29) {
+  if (digitalRead(echoPin_out) == 1 && digitalRead(echoPin_out2) == 0) {
     turningAuto = 0;
     movement(100, 100, HIGH, LOW, HIGH, LOW);
     Serial.println("0  |  1");
   }
-  else if (cm > 29 && cm2 < 30) {
+  else if (digitalRead(echoPin_out) == 0 && digitalRead(echoPin_out2) == 1) {
     turningAuto = 1;
     movement(100, 100, LOW, HIGH, LOW, HIGH);
     Serial.println("1  |  0");
   }
-  else if (cm < 30 && cm2 < 30) {
+  else if (digitalRead(echoPin_out) == 1 && digitalRead(echoPin_out2) == 1) {
     movement(220, 220, LOW, HIGH, HIGH, LOW);
     Serial.println("1  |  1");
   }

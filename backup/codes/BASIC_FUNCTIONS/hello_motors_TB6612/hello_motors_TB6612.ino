@@ -16,13 +16,13 @@
 /**********************
 ******* H Bridge ******
 ***********************/
-const int AIN1 = 7;
-const int AIN2 = 6;
-const int BIN1 = 5;
-const int BIN2 = 4;
-const int PWMA = 3;
-const int PWMB = 9;
-const int STBY = 2;
+const int PWMA = 5;
+const int AIN2 = A0;
+const int AIN1 = A1;
+const int STBY = A2;
+const int BIN1 = A3;
+const int BIN2 = A4;
+const int PWMB = 6;
 
 /*************************************/
 
