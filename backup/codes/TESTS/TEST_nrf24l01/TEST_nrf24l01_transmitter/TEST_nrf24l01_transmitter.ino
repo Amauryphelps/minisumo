@@ -13,7 +13,7 @@ byte direccion[5] ={'c','a','n','a','l'};
 RF24 radio(CE_PIN, CSN_PIN);
 
 //vector con los datos a enviar
-float datos[3];
+float datos[4];
 
 void setup()
 {
@@ -44,9 +44,6 @@ void loop()
      Serial.print(datos[1]); 
      Serial.print(" , "); 
      Serial.println(datos[2]); 
-  }
-  else {
-    Serial.println("NO RECEIVER DETECTED");
   }
   delay(1);
 }

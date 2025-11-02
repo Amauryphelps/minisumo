@@ -13,10 +13,7 @@ byte direccion[5] ={'c','a','n','a','l'};
 RF24 radio(CE_PIN, CSN_PIN);
 
 //vector para los datos recibidos
-float datos[3];
-
-//led de prueba para uso de datos recibidos
-const int LED = 3;
+float datos[4];
 
 void setup()
 {
@@ -30,9 +27,6 @@ void setup()
   
   //empezamos a escuchar por el canal
   radio.startListening();
- 
-  //declaración led
-  pinMode(LED, OUTPUT);
 }
  
 void loop() {
@@ -53,6 +47,5 @@ void loop() {
      Serial.print("Dato2= " );
      Serial.println(datos[2]);
  }
- analogWrite(LED, (map(datos[0], 0, 1023, 0, 255)));
  delay(1);
 }

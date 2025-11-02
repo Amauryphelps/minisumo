@@ -44,8 +44,8 @@ void setup() {
 }
 
 void loop() {
-  analogWrite(3, 125);
-  analogWrite(9, 125);
+  // analogWrite(3, 125);
+  // analogWrite(9, 125);
   
   digitalWrite (AIN1, LOW);
   digitalWrite (AIN2, HIGH);
@@ -68,8 +68,8 @@ void loop() {
   digitalWrite (BIN2, LOW);
   delay(1000);
 
-  analogWrite(3, 255);
-  analogWrite(9, 255);
+  // analogWrite(3, 255);
+  // analogWrite(9, 255);
   
   digitalWrite (AIN1, LOW);
   digitalWrite (AIN2, HIGH);

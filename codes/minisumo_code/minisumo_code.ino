@@ -8,7 +8,7 @@
 #define CSN_PIN 10
 
 //Variable con la dirección del canal que se va a leer
-byte direccion[5] ={'c','a','n','a','l'}; 
+byte direccion[5] ={'h', 'a', 'n', '5', '5'}; 
 
 //creamos el objeto radio (NRF24L01)
 RF24 radio(CE_PIN, CSN_PIN);
@@ -32,7 +32,7 @@ int X_VALUE;
 int Y_VALUE;
 int BRAKE_ON_OFF;
 bool SWValue = 0;
-bool battleMode = 1; //0 = manual, 1 = auto
+bool battleMode = 0; //0 = manual, 1 = auto
 bool turningAuto = 0;
 
 //-------------------------------------------
@@ -79,9 +79,12 @@ void setup() {
 
 void loop() {
   uint8_t numero_canal;
+  Serial.println("Working...");
   if ( radio.available() ){    
     //Leemos los datos y los guardamos en la variable datos[]
+    Serial.println("Start reading.");
     radio.read(datos,sizeof(datos));
+    Serial.println("Already read.");
     SWValue = datos[2];
   }
   lectura();
@@ -219,6 +222,7 @@ void lectura() {
     if (!SWValue) {
       battleMode = !battleMode;
       while(!SWValue) {
+        Serial.println("While...");
         uint8_t numero_canal;
         if ( radio.available() ){    
           //Leemos los datos y los guardamos en la variable datos[]
