@@ -21,7 +21,7 @@ void setup()
   radio.begin();
   //inicializamos el puerto serie
   Serial.begin(9600); 
-  
+  radio.setDataRate(RF24_1MBPS);
   //Abrimos el canal de Lectura
   radio.openReadingPipe(1, direccion);
   

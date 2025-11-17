@@ -8,7 +8,7 @@
 #define CSN_PIN 10
 
 //Variable con la dirección del canal que se va a leer
-byte direccion[5] ={'h', 'a', 'n', '5', '5'}; 
+byte direccion[5] ={'h', 'a', 'n', '0', '1'}; 
 
 //creamos el objeto radio (NRF24L01)
 RF24 radio(CE_PIN, CSN_PIN);
@@ -31,7 +31,6 @@ const int PWMB = 6;
 int X_VALUE;
 int Y_VALUE;
 int BRAKE_ON_OFF;
-bool SWValue = 0;
 bool battleMode = 0; //0 = manual, 1 = auto
 bool turningAuto = 0;
 
@@ -66,7 +65,6 @@ void setup() {
 
   //inicializamos el puerto serie
   Serial.begin(9600); 
-
   //inicializamos el NRF24L01 
   radio.begin();
   
@@ -79,19 +77,17 @@ void setup() {
 
 void loop() {
   uint8_t numero_canal;
-  Serial.println("Working...");
   if ( radio.available() ){    
     //Leemos los datos y los guardamos en la variable datos[]
-    Serial.println("Start reading.");
     radio.read(datos,sizeof(datos));
-    Serial.println("Already read.");
-    SWValue = datos[2];
+    battleMode = datos[2];
   }
-  lectura();
-  if (battleMode == 0)
+  if (battleMode == 0) {
     manual();
-  else
+  }
+  else {
     automatic();
+  }
 }
 
 void manual() {
@@ -99,7 +95,12 @@ void manual() {
   X_VALUE = datos[0];
   Y_VALUE = datos[1];
   BRAKE_ON_OFF = datos[3];
-
+  if (X_VALUE >= 0) {
+    turningAuto = 0;
+  }
+  else {
+    turningAuto = 1;
+  }
   // Value displaying
   Serial.print("X: ");
   Serial.print(X_VALUE);
@@ -107,7 +108,7 @@ void manual() {
   Serial.print(Y_VALUE);
   Serial.print(", BRAKES: ");
   // ***** FRENO ACTIVADO *****
-  if (BRAKE_ON_OFF == 0) {
+  if (BRAKE_ON_OFF == 0) { // 0 = brakes on
     Serial.print("ON, LEVEL: ");
     Serial.print(BRK_LEVEL(X_VALUE, Y_VALUE));
     Serial.println("/255");
@@ -172,7 +173,7 @@ void manual() {
 
 void automatic() {
   if (digitalRead(echoPin_out) == 1 && digitalRead(echoPin_out2) == 0) {
-    turningAuto = 0;
+    turningAuto = 0; // 0 = left, 1 = right
     movement(100, 100, HIGH, LOW, HIGH, LOW);
     Serial.println("0  |  1");
   }
@@ -212,24 +213,5 @@ int BRK_LEVEL(int x, int y) {
     return abs(x);
   else {
     return abs(y);
-  }
-}
-
-void lectura() {
-  // cambia el estado de 'SW'
-  if (!SWValue) {
-    delay(10);
-    if (!SWValue) {
-      battleMode = !battleMode;
-      while(!SWValue) {
-        Serial.println("While...");
-        uint8_t numero_canal;
-        if ( radio.available() ){    
-          //Leemos los datos y los guardamos en la variable datos[]
-          radio.read(datos,sizeof(datos));
-          SWValue = datos[2];
-        }
-      }
-    }
   }
 }

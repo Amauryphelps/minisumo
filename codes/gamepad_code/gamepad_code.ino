@@ -10,13 +10,17 @@
 bool ok = false;
    
 //Variable con la dirección del canal por donde se va a transmitir
-byte direccion[5] ={'h', 'a', 'n', '5', '5'}; 
+byte direccion[5] ={'h', 'a', 'n', '0', '1'}; 
 
 //creamos el objeto radio (NRF24L01)
 RF24 radio(CE_PIN, CSN_PIN);
 
 //vector con los datos a enviar
 float datos[4];
+
+// ***** LEDs *****
+greenManual = 3;
+yellowAuto = 4;
 
 // ***** JOYSTICK MOVEMENT *****
 int X_INPUT = A0;
@@ -31,10 +35,13 @@ void setup() {
   radio.begin();
   //inicializamos el puerto serie
   Serial.begin(9600); 
- 
   //Abrimos un canal de escritura
   radio.openWritingPipe(direccion);
 
+  pinMode(greenManual, OUTPUT);
+  pinMode(yellowAuto, OUTPUT);
+  digitalWrite(greenManual, LOW);
+  digitalWrite(yellowAuto, LOW);
   pinMode(X_INPUT, INPUT);
   pinMode(Y_INPUT, INPUT);
   pinMode(SW, INPUT_PULLUP);
@@ -47,7 +54,7 @@ void loop() {
   datos[0] = map(datos[0], 0, 1023, -255, 255);
   datos[1] = analogRead (Y_INPUT);
   datos[1] = map(datos[1], 0, 1023, 255, -255);
-  datos[2] = digitalRead(SW);
+  datos[2] = digitalRead(SW); //1 = auto, 0 = manual
   //cargamos los datos de frenado en la variable también
   datos[3] = digitalRead(BR_SW);
   //enviamos los datos
@@ -58,7 +65,17 @@ void loop() {
      Serial.print(datos[0]); 
      Serial.print(" , Y: "); 
      Serial.print(datos[1]); 
-     Serial.print(" , SW: "); 
+     Serial.print(" , Modo: ");
+     if (digitalRead(SW)) {
+       Serial.print("Auto");
+       digitalWrite(yellowAuto, HIGH);
+       digitalWrite(greenManual, LOW);
+     }
+     else {
+       Serial.print("Manual");
+       digitalWrite(greenManual, HIGH);
+       digitalWrite(yellowAuto, LOW);
+     }
      Serial.print(datos[2]);
      Serial.print(", BR_SW: "); 
      Serial.println(datos[3]); 
