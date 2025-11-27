@@ -19,8 +19,8 @@ RF24 radio(CE_PIN, CSN_PIN);
 float datos[4];
 
 // ***** LEDs *****
-greenManual = 3;
-yellowAuto = 4;
+const int greenManual = 3;
+const int yellowAuto = 4;
 
 // ***** JOYSTICK MOVEMENT *****
 int X_INPUT = A0;
