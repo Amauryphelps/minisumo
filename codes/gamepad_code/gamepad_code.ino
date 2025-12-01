@@ -20,7 +20,7 @@ float datos[4];
 
 // ***** LEDs *****
 const int greenManual = 3;
-const int yellowAuto = 4;
+const int yellowAuto = 5;
 
 // ***** JOYSTICK MOVEMENT *****
 int X_INPUT = A0;
