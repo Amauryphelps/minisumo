@@ -183,7 +183,7 @@ void automatic() {
     Serial.println("1  |  0");
   }
   else if (digitalRead(echoPin_out) == 1 && digitalRead(echoPin_out2) == 1) {
-    movement(220, 220, LOW, HIGH, HIGH, LOW);
+    movement(255, 255, LOW, HIGH, HIGH, LOW);
     Serial.println("1  |  1");
   }
   else {
