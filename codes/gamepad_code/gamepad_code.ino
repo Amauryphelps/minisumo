@@ -50,10 +50,8 @@ void setup() {
  
 void loop() { 
   //cargamos los datos de movimiento en la variable datos[]
-  datos[0] = analogRead(X_INPUT);
-  datos[0] = map(datos[0], 0, 1023, -255, 255);
-  datos[1] = analogRead (Y_INPUT);
-  datos[1] = map(datos[1], 0, 1023, 255, -255);
+  datos[0] = map(analogRead(Y_INPUT), 0, 1023, -255, 255);
+  datos[1] = map(analogRead (X_INPUT), 0, 1023, 255, -255);
   datos[2] = digitalRead(SW); //1 = auto, 0 = manual
   //cargamos los datos de frenado en la variable también
   datos[3] = digitalRead(BR_SW);
@@ -72,7 +70,7 @@ void loop() {
        digitalWrite(greenManual, LOW);
      }
      else {
-       Serial.print("Manual");
+       Serial.print("Manual ");
        digitalWrite(greenManual, HIGH);
        digitalWrite(yellowAuto, LOW);
      }

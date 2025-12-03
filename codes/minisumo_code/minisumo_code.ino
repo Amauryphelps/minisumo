@@ -125,41 +125,41 @@ void manual() {
     // ***** NORTE / SUR *****
     if ((X_VALUE >= -75 && X_VALUE <= 75) && (Y_VALUE <= -75 || Y_VALUE >= 75)) {
       if (Y_VALUE > 0) {
-        movement(Y_VALUE, Y_VALUE, LOW, HIGH, HIGH, LOW);
+        movement(Y_VALUE, Y_VALUE, HIGH, LOW, HIGH, LOW);
       }
       else {
         Y_VALUE *= -1;
-        movement(Y_VALUE, Y_VALUE, HIGH, LOW, LOW, HIGH);
+        movement(Y_VALUE, Y_VALUE, LOW, HIGH, LOW, HIGH);
       }
     }
     // ***** ESTE / OESTE *****
     else if ((X_VALUE <= -75 || X_VALUE >= 75) && (Y_VALUE >= -75 && Y_VALUE <= 75)) {
       if (X_VALUE > 0) {
-        movement(X_VALUE, X_VALUE, HIGH, LOW, HIGH, LOW);
+        movement(X_VALUE, X_VALUE, HIGH, LOW, LOW, HIGH);
       }
       else {
         X_VALUE *= -1;
-        movement(X_VALUE, X_VALUE, LOW, HIGH, LOW, HIGH);
+        movement(X_VALUE, X_VALUE, LOW, HIGH, HIGH, LOW);
       }
     }
     // ***** NORESTE / NOROESTE *****
     else if ((X_VALUE <= -53 || X_VALUE >= 53) && Y_VALUE >= 53) {
       if (X_VALUE > 0) {
-        movement(X_VALUE, X_VALUE, LOW, LOW, HIGH, LOW);
+        movement(X_VALUE, X_VALUE, HIGH, LOW, LOW, LOW);
       }
       else {
         X_VALUE *= -1;
-        movement(X_VALUE, X_VALUE, LOW, HIGH, LOW, LOW);
+        movement(X_VALUE, X_VALUE, LOW, LOW, HIGH, LOW);
       }
     }
     // ***** SURESTE / SUROESTE *****
     else if ((X_VALUE <= -53 || X_VALUE >= 53) && Y_VALUE <= -53) {
       if (X_VALUE > 0) {
-        movement(X_VALUE, X_VALUE, LOW, LOW, LOW, HIGH);
+        movement(X_VALUE, X_VALUE, LOW, HIGH, LOW, LOW);
       }
       else {
         X_VALUE *= -1;
-        movement(X_VALUE, X_VALUE, HIGH, LOW, LOW, LOW);
+        movement(X_VALUE, X_VALUE, LOW, LOW, LOW, HIGH);
       }
     }
     // ***** APAGADO *****
@@ -173,26 +173,26 @@ void manual() {
 
 void automatic() {
   if (digitalRead(echoPin_out) == 1 && digitalRead(echoPin_out2) == 0) {
-    turningAuto = 0; // 0 = left, 1 = right
-    movement(100, 100, HIGH, LOW, HIGH, LOW);
-    Serial.println("0  |  1");
+    turningAuto = 0; // 0 = right, 1 = left
+    movement(180, 180, HIGH, LOW, LOW, LOW);
+    Serial.println("1  |  0");
   }
   else if (digitalRead(echoPin_out) == 0 && digitalRead(echoPin_out2) == 1) {
     turningAuto = 1;
-    movement(100, 100, LOW, HIGH, LOW, HIGH);
-    Serial.println("1  |  0");
+    movement(180, 180, LOW, LOW, HIGH, LOW);
+    Serial.println("0  |  1");
   }
   else if (digitalRead(echoPin_out) == 1 && digitalRead(echoPin_out2) == 1) {
-    movement(255, 255, LOW, HIGH, HIGH, LOW);
+    movement(255, 255, HIGH, LOW, HIGH, LOW);
     Serial.println("1  |  1");
   }
   else {
     if (turningAuto == 0) {
-      movement(75, 75, HIGH, LOW, HIGH, LOW);
+      movement(130, 130, HIGH, LOW, LOW, HIGH);
       Serial.println("0  |  0");
     }
     else {
-      movement(75, 75, LOW, HIGH, LOW, HIGH);
+      movement(130, 130, LOW, HIGH, HIGH, LOW);
       Serial.println("0  |  0");
     }
   }
